@@ -3,7 +3,7 @@
 **Document Identifier**: `SPEC-TANDEM-ARCH-2026-11-01`  
 **Revision**: `1.0.0-PROD`  
 **Standard Compliance**: RFC 2119, OpenAPI 3.1.0, JSON Schema 2020-12, Model Context Protocol (MCP) JSON-RPC 2.0  
-**Target Codebase**: `C:\Users\Zachariah\.gemini\antigravity\scratch\tandem`  
+**Target Codebase**: this repository (`tandem-mesh`)  
 
 ---
 
@@ -341,7 +341,7 @@ Engineers frequently confuse **network reachability** with **semantic capability
 
 ## 8. API Schemas & Wire Contracts
 
-The Tandem specification exports four canonical JSON Schema definitions and one OpenAPI 3.1 specification located in `C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\schemas\`:
+The Tandem specification exports four canonical JSON Schema definitions and one OpenAPI 3.1 specification located in `schemas/`:
 
 1. `CapabilityParameter.json`: Draft 2020-12 schema validating capability parameter contracts (`name`, `type_name`, `description`, `required`, `default`).
 2. `AppManifest.json`: Draft 2020-12 schema validating application manifests and capability arrays.
@@ -359,7 +359,7 @@ The Tandem simulation prototype runs with **zero external network services** and
 ### 9.2 Automated Test Suite Execution
 Verification command:
 ```powershell
-python -m unittest discover -s "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\tests" -t "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem" -v
+python -m unittest discover -s tests -t . -v
 ```
 **Result**: 36 tests ran, 36 passed (100%), 0 errors, 0 failures in 2.634s.
 - `test_app_to_hand_haptics.py`: Verified DualSense 64-byte USB HID report assembly, lightbar setup flag (byte 42 = 0x02), Cyan/Amber/Crimson/E-Brake profile synthesis, and JSON serialization.
@@ -373,7 +373,7 @@ python -m unittest discover -s "C:\Users\Zachariah\.gemini\antigravity\scratch\t
 ### 9.3 Multi-App CAD-CFD Demonstration (`app_to_app_demo.py`)
 Execution command:
 ```powershell
-python "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\examples\app_to_app_demo.py"
+python examples/app_to_app_demo.py
 ```
 **Outcome**:
 1. CAD Studio registered `cad.generate_wing_profile` ($B(a) = 15$).
@@ -385,7 +385,7 @@ python "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\examples\app_to_ap
 ### 9.4 Tactile Detent Ratification Demonstration (`app_to_hand_demo.py`)
 Execution command:
 ```powershell
-python "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\examples\app_to_hand_demo.py"
+python examples/app_to_hand_demo.py
 ```
 **Outcome**:
 1. Bound physical DualSense controller in `G2_SPORT_TACTILE` mode (blast ceiling: 20).

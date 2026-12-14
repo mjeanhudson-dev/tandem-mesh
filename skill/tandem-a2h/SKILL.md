@@ -129,7 +129,7 @@ Add Tandem to your agent's MCP config:
     "tandem-mesh": {
       "command": "python",
       "args": ["-m", "tandem.harness.mcp_server"],
-      "cwd": "C:\\Users\\Zachariah\\.gemini\\antigravity\\scratch\\tandem"
+      "cwd": "/path/to/tandem-mesh"
     }
   }
 }
@@ -137,5 +137,5 @@ Add Tandem to your agent's MCP config:
 
 ### Running Automated Test Suite
 ```powershell
-python -m unittest discover -s "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\tests" -t "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem" -v
+python -m unittest discover -s tests -t . -v
 ```
