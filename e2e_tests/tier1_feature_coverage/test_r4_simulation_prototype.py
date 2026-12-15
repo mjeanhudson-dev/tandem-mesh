@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 # Add tandem to path
-TANDEM_ROOT = Path(r"C:\Users\Zachariah\.gemini\antigravity\scratch\tandem")
+TANDEM_ROOT = Path(__file__).resolve().parents[2]  # repository root
 if str(TANDEM_ROOT) not in sys.path:
     sys.path.insert(0, str(TANDEM_ROOT))
 

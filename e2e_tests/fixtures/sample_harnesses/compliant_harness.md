@@ -14,7 +14,7 @@ All bash and PowerShell commands formulated, executed, or recommended in this en
 
 2. **Obsidian Aether Catalog Query & Reuse**:
    - The central command knowledge catalog resides in the Obsidian Vault at:
-     `C:\Users\Zachariah\Documents\obsidian memory complex\Aether\Commands\`
+     `%USERPROFILE%\Documents\obsidian memory complex\Aether\Commands\`
    - Before writing ad-hoc multi-line shell scripts, search the catalog (`find_by_name` or `grep_search` in the vault) to reuse tested commands.
 
 3. **On-the-Fly Cataloging**:

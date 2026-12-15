@@ -11,11 +11,39 @@ from pathlib import Path
 from typing import Dict, Any, List, Tuple, Optional
 
 # Authoritative Paths
-AETHER_SCHEMA_PATH = Path(r"C:\Users\Zachariah\.gemini\antigravity\scratch\aether_tools\AetherCommandSchema.json")
-TANDEM_ROOT = Path(r"C:\Users\Zachariah\.gemini\antigravity\scratch\tandem")
+# Everything is resolved relative to this checkout or the current user's home folder,
+# so the suite runs on any machine and no account name is written into the repo.
+TANDEM_ROOT = Path(__file__).resolve().parents[1]
 TANDEM_SPEC_PATH = TANDEM_ROOT / "TANDEM_ARCHITECTURE_SPEC.md"
 TANDEM_SCHEMAS_DIR = TANDEM_ROOT / "schemas"
-OBSIDIAN_VAULT_COMMANDS = Path(r"C:\Users\Zachariah\Documents\obsidian memory complex\Aether\Commands")
+
+
+def _first_existing(*candidates: Path) -> Path:
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0]
+
+
+# The Aether command-catalog tools live outside this repo (in aether-agent-suite).
+# Set AETHER_TOOLS_DIR to point at them; otherwise a sibling aether-agent-suite checkout
+# or the Antigravity scratch folder in your home directory is used if present.
+AETHER_TOOLS_DIR = (
+    Path(os.environ["AETHER_TOOLS_DIR"]).expanduser()
+    if os.environ.get("AETHER_TOOLS_DIR")
+    else _first_existing(
+        TANDEM_ROOT.parent / "aether-agent-suite" / "aether_tools",
+        Path.home() / ".gemini" / "antigravity" / "scratch" / "aether_tools",
+    )
+)
+AETHER_SCHEMA_PATH = AETHER_TOOLS_DIR / "AetherCommandSchema.json"
+HAS_AETHER_TOOLS = AETHER_SCHEMA_PATH.exists()
+
+OBSIDIAN_VAULT_COMMANDS = (
+    Path(os.environ["AETHER_VAULT_COMMANDS"]).expanduser()
+    if os.environ.get("AETHER_VAULT_COMMANDS")
+    else Path.home() / "Documents" / "obsidian memory complex" / "Aether" / "Commands"
+)
 
 
 def parse_frontmatter(content: str) -> Tuple[Optional[Dict[str, Any]], str]:

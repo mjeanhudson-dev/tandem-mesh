@@ -23,6 +23,8 @@ if str(E2E_ROOT) not in sys.path:
 
 from common_helpers import (
     AETHER_SCHEMA_PATH,
+    AETHER_TOOLS_DIR,
+    HAS_AETHER_TOOLS,
     OBSIDIAN_VAULT_COMMANDS,
     parse_frontmatter,
     validate_note_frontmatter,
@@ -34,6 +36,7 @@ FIXTURES_DIR = Path(__file__).resolve().parent.parent / "fixtures"
 
 class TestR1ObsidianCatalogFeatures(unittest.TestCase):
 
+    @unittest.skipUnless(HAS_AETHER_TOOLS, f"Aether command tools not found at {AETHER_TOOLS_DIR}; set AETHER_TOOLS_DIR")
     def test_r1_f1_schema_exists_and_is_draft_2020_12(self):
         """Feature 1: Verify AetherCommandSchema.json exists and conforms to Draft 2020-12."""
         self.assertTrue(AETHER_SCHEMA_PATH.exists(), f"Schema not found at {AETHER_SCHEMA_PATH}")
@@ -73,9 +76,10 @@ class TestR1ObsidianCatalogFeatures(unittest.TestCase):
         self.assertGreaterEqual(len(fm["description"]), 5)
         self.assertGreaterEqual(len(fm["use_cases"]), 1)
 
+    @unittest.skipUnless(HAS_AETHER_TOOLS, f"Aether command tools not found at {AETHER_TOOLS_DIR}; set AETHER_TOOLS_DIR")
     def test_r1_f3_powershell_export_cmdlet_specification(self):
         """Feature 3: Verify Export-AetherCommand.ps1 exists and defines required parameters."""
-        export_ps1 = Path(r"C:\Users\Zachariah\.gemini\antigravity\scratch\aether_tools\Export-AetherCommand.ps1")
+        export_ps1 = AETHER_TOOLS_DIR / "Export-AetherCommand.ps1"
         self.assertTrue(export_ps1.exists(), f"Cmdlet not found at {export_ps1}")
 
         with open(export_ps1, "r", encoding="utf-8") as f:
@@ -89,9 +93,10 @@ class TestR1ObsidianCatalogFeatures(unittest.TestCase):
         self.assertIn("Syntax", content)
         self.assertIn("VaultPath", content)
 
+    @unittest.skipUnless(HAS_AETHER_TOOLS, f"Aether command tools not found at {AETHER_TOOLS_DIR}; set AETHER_TOOLS_DIR")
     def test_r1_f4_bash_export_hook_specification(self):
         """Feature 4: Verify aether_export.sh exists and defines on-the-fly export functions."""
-        export_sh = Path(r"C:\Users\Zachariah\.gemini\antigravity\scratch\aether_tools\aether_export.sh")
+        export_sh = AETHER_TOOLS_DIR / "aether_export.sh"
         self.assertTrue(export_sh.exists(), f"Bash hook not found at {export_sh}")
 
         with open(export_sh, "r", encoding="utf-8") as f:
@@ -101,9 +106,10 @@ class TestR1ObsidianCatalogFeatures(unittest.TestCase):
         self.assertIn("aether-cmd", content)
         self.assertIn("AETHER_VAULT_PATH", content)
 
+    @unittest.skipUnless(HAS_AETHER_TOOLS, f"Aether command tools not found at {AETHER_TOOLS_DIR}; set AETHER_TOOLS_DIR")
     def test_r1_f5_retroactive_ast_scanner_specification(self):
         """Feature 5: Verify Invoke-AetherRetroactiveCatalog.ps1 specifies AST parsing."""
-        scanner_ps1 = Path(r"C:\Users\Zachariah\.gemini\antigravity\scratch\aether_tools\Invoke-AetherRetroactiveCatalog.ps1")
+        scanner_ps1 = AETHER_TOOLS_DIR / "Invoke-AetherRetroactiveCatalog.ps1"
         self.assertTrue(scanner_ps1.exists(), f"Scanner not found at {scanner_ps1}")
 
         with open(scanner_ps1, "r", encoding="utf-8") as f:

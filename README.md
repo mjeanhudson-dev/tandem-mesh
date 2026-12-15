@@ -109,7 +109,7 @@ Any agent harness (Antigravity, Claude Code, Cursor, Codex, OpenCode, Harness²)
     "tandem-mesh": {
       "command": "python",
       "args": ["-m", "tandem.harness.mcp_server"],
-      "cwd": "C:\\Users\\Zachariah\\.gemini\\antigravity\\scratch\\tandem"
+      "cwd": "/path/to/tandem-mesh"
     }
   }
 }
@@ -119,11 +119,17 @@ Any agent harness (Antigravity, Claude Code, Cursor, Codex, OpenCode, Harness²)
 
 ## 🧪 4. Verification Suite
 
-All 25 automated unit and structural tests pass with 100% success:
+Run the unit tests from the repository root:
 
 ```powershell
-python -m unittest discover -s "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\tests" -t "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem" -v
+python -m unittest discover -s tests -t . -v
 ```
+
+Run everything, including the end-to-end suite in `e2e_tests/`, with `python -m pytest -q -rs`. A few end-to-end checks read files that live outside this repo and are skipped when those files aren't there:
+
+- Set `AETHER_TOOLS_DIR` to the `aether_tools` folder (a sibling `aether-agent-suite` checkout is found automatically).
+- Set `AETHER_VAULT_COMMANDS` to your vault's `Aether/Commands` folder.
+- The harness checks read `~/.claude/settings.json` and `~/.codex/config.toml` when they exist.
 
 ### Test Coverage Highlights
 - `test_types_and_lattice.py`: Monotonic taint propagation, PINPOINT cryptographic HMAC signatures, parameter type validation.
@@ -138,10 +144,10 @@ python -m unittest discover -s "C:\Users\Zachariah\.gemini\antigravity\scratch\t
 
 Run the App-to-App federation demo:
 ```powershell
-python "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\examples\app_to_app_demo.py"
+python examples/app_to_app_demo.py
 ```
 
 Run the App-to-Hand tactile agency demo:
 ```powershell
-python "C:\Users\Zachariah\.gemini\antigravity\scratch\tandem\examples\app_to_hand_demo.py"
+python examples/app_to_hand_demo.py
 ```

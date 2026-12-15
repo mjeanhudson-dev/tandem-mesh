@@ -12,7 +12,7 @@ from pathlib import Path
 
 # Add tandem and e2e_tests root to sys.path
 E2E_ROOT = Path(__file__).resolve().parent.parent
-TANDEM_ROOT = Path(r"C:\Users\Zachariah\.gemini\antigravity\scratch\tandem")
+TANDEM_ROOT = Path(__file__).resolve().parents[2]  # repository root
 for p in [str(E2E_ROOT), str(TANDEM_ROOT)]:
     if p not in sys.path:
         sys.path.insert(0, p)
